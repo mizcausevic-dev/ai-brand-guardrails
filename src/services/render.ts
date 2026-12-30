@@ -15,6 +15,8 @@ function pageShell(title: string, activeRoute: string, body: string) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${title}</title>
+  <meta name="description" content="Demonstration of a review gate for AI-assisted marketing copy: tone, claim support, personal data and human approval. All figures and drafts are synthetic sample data." />
+  <link rel="canonical" href="https://brand.kineticgain.com${activeRoute === "/" ? "/" : `${activeRoute}/`}" />
   <style>
     :root {
       --bg: #09101d;
@@ -24,7 +26,6 @@ function pageShell(title: string, activeRoute: string, body: string) {
       --amber: #fbbf24;
       --mono: "IBM Plex Mono", Consolas, monospace;
       --sans: "IBM Plex Sans", "Segoe UI", sans-serif;
-      --serif: "IBM Plex Serif", Georgia, serif;
     }
     * { box-sizing: border-box; }
     body {
@@ -68,7 +69,7 @@ function pageShell(title: string, activeRoute: string, body: string) {
     }
     h1 {
       margin: 0 0 10px;
-      font-family: var(--serif);
+      font-family: var(--sans);
       font-size: clamp(48px, 5vw, 70px);
       line-height: 0.98;
     }
@@ -94,6 +95,7 @@ function pageShell(title: string, activeRoute: string, body: string) {
     }
     .posture .panel-label { color: #91a3c6; font-size: 12px; margin-bottom: 14px; }
     .posture .status-line { font-size: 15px; font-family: var(--mono); font-weight: 600; }
+    .sample-note { margin: 18px 0 0; padding: 12px 18px; border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 12px; color: var(--amber); font-size: 14px; line-height: 1.5; }
     .tabs { display: flex; flex-wrap: wrap; gap: 16px; margin: 22px 0 34px; }
     .tab {
       display: inline-flex;
@@ -135,6 +137,7 @@ function pageShell(title: string, activeRoute: string, body: string) {
     .split-left { grid-column: span 7; }
     .split-right { grid-column: span 5; }
     .section-title { margin: 10px 0 10px; font-size: 24px; }
+    ul.verify-list { list-style: none; margin: 0; padding: 0; }
     .policy-list, .review-list, .artifact-list, .verify-list { display: grid; gap: 16px; }
     .policy-item, .review-item, .artifact {
       border: 1px solid var(--border);
@@ -175,7 +178,7 @@ function pageShell(title: string, activeRoute: string, body: string) {
       background: rgba(18, 29, 51, 0.6);
     }
     .spec-box strong { display: block; margin-bottom: 12px; font-size: 16px; }
-    .depth-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+    .depth-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
     .depth-card {
       border: 1px solid var(--border);
       border-radius: 22px;
@@ -226,13 +229,15 @@ function pageShell(title: string, activeRoute: string, body: string) {
       </aside>
     </section>
 
+    <p class="sample-note">Synthetic sample data. The counts, statuses, drafts and verdicts on this site are illustrations, not live operations or client results.</p>
+
     <nav class="tabs">
       ${nav.map((item) => `<a class="tab ${item.href === activeRoute ? "active" : ""}" href="${item.href}">${item.label}</a>`).join("")}
     </nav>
 
     ${body}
     <footer class="site-footer">
-      <a href="http://brand.kineticgain.com/">brand.kineticgain.com</a>
+      <a href="https://brand.kineticgain.com/">brand.kineticgain.com</a>
       <a href="https://kineticgain.com/">Kinetic Gain</a>
       <a href="https://portfolio.kineticgain.com/">Portfolio</a>
       <a href="https://github.com/mizcausevic-dev/ai-brand-guardrails">GitHub</a>
@@ -269,11 +274,6 @@ function productDepthSection() {
         <div class="mini">Technical reviewer lens</div>
         <h3>Make guardrails inspectable.</h3>
         <p>Policy specimens, output verdicts, JSON endpoints, screenshots, and smoke checks make the control system observable instead of hidden behind prompt instructions.</p>
-      </div>
-      <div class="depth-card">
-        <div class="mini">What these repos have in common</div>
-        <h3>They turn invisible operating risk into decision evidence.</h3>
-        <p>Each Kinetic Gain surface names the risk, maps the owner, exposes the control plane, and gives leaders and builders the same artifact to inspect.</p>
       </div>
     </div>
   </article>`;
@@ -378,12 +378,12 @@ export function renderPolicyLane() {
         <article class="card split-right">
           <div class="panel-label">Guardrail Goals</div>
           <h2 class="section-title">What this lane protects.</h2>
-          <div class="verify-list">
+          <ul class="verify-list">
             <li>Keep generated copy inside the approved voice and CTA envelope.</li>
             <li>Prevent unsupported claims from leaking into public-facing content.</li>
             <li>Catch customer-identifying details before they leave an internal context.</li>
             <li>Make human approval a visible operational checkpoint instead of an assumption.</li>
-          </div>
+          </ul>
         </article>
       </div>
     </section>`
@@ -399,7 +399,7 @@ export function renderOutputReview() {
         <article class="card split-left">
           <div class="panel-label">Output Review</div>
           <h2 class="section-title">Review model outputs like release candidates, not copy suggestions.</h2>
-          <p class="section-copy">These samples show how the guardrails classify real marketing drafts before they enter a launch lane.</p>
+          <p class="section-copy">These samples show how the guardrails classify sample marketing drafts before they enter a launch lane.</p>
           <div class="review-list">
             ${outputReview()
               .map(
@@ -451,18 +451,18 @@ export function renderVerification() {
         <article class="card split-left">
           <div class="panel-label">Verification</div>
           <h2 class="section-title">What this repo proves.</h2>
-          <div class="verify-list">
+          <ul class="verify-list">
             ${verification().map((item) => `<li>${item}</li>`).join("")}
-          </div>
+          </ul>
         </article>
         ${productDepthSection()}
         <article class="card split-right">
           <div class="panel-label">Operator Checkpoints</div>
-          <div class="verify-list">
+          <ul class="verify-list">
             <li>Every AI draft can surface an explicit policy verdict before export.</li>
             <li>Critical issues are modeled as release blockers, not optional comments.</li>
             <li>Artifacts are inspectable and map cleanly to the review decisions.</li>
-          </div>
+          </ul>
         </article>
       </div>
     </section>`
@@ -491,12 +491,10 @@ export function renderDocs() {
         </article>
         <aside class="card">
           <div class="panel-label">Spec Classification</div>
-          <div class="verify-list">
+          <ul class="verify-list">
             <li><strong style="display:block;color:#d8e6ff;">Target platform</strong>Node.js Web Runtime (Express / Vite-friendly)</li>
-            <li><strong style="display:block;color:#d8e6ff;">Architecture role</strong>Director of Web & GTM Systems</li>
-            <li><strong style="display:block;color:#34d399;">Signal metric target</strong>95% Conversion Coherence</li>
             <li><strong style="display:block;color:#d8e6ff;">Active focus</strong>AI content safety, brand consistency, proof posture, privacy review</li>
-          </div>
+          </ul>
         </aside>
       </div>
     </section>`
