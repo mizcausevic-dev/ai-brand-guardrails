@@ -29,12 +29,12 @@ for (const route of routes) {
 
 writeFileSync(
   join(siteDir, "robots.txt"),
-  `User-agent: *\nAllow: /\n\nSitemap: http://brand.kineticgain.com/sitemap.xml\n`,
+  `User-agent: *\nAllow: /\n\nSitemap: https://brand.kineticgain.com/sitemap.xml\n`,
   "utf8"
 );
 
 writeFileSync(
   join(siteDir, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>http://brand.kineticgain.com/</loc></url>\n  <url><loc>http://brand.kineticgain.com/policy-lane/</loc></url>\n  <url><loc>http://brand.kineticgain.com/output-review/</loc></url>\n  <url><loc>http://brand.kineticgain.com/verification/</loc></url>\n  <url><loc>http://brand.kineticgain.com/docs/</loc></url>\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://brand.kineticgain.com/</loc></url>\n  <url><loc>https://brand.kineticgain.com/policy-lane/</loc></url>\n  <url><loc>https://brand.kineticgain.com/output-review/</loc></url>\n  <url><loc>https://brand.kineticgain.com/verification/</loc></url>\n  <url><loc>https://brand.kineticgain.com/docs/</loc></url>\n</urlset>\n`,
   "utf8"
 );
